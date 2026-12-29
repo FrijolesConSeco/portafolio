@@ -1,7 +1,7 @@
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../fuentes/bricolage-grotesque.woff2") format("woff2");
-  font-weight: 200 800;
+  font-weight: 400 750;
   font-display: swap;
 }
 
@@ -12,6 +12,7 @@
   --suave: #76614b;
   --acento: #ffb04a;
   --ficha: #ffefc6;
+  --cafe: #33200f; /* texto sobre naranja, no cambia con el tono */
   --margen: clamp(20px, 4.5vw, 72px);
   --texto: clamp(17px, 1.3vw, 20px);
   --suavidad: cubic-bezier(.2, .8, .2, 1);
@@ -23,6 +24,11 @@ body {
   font: 400 var(--texto)/1.5 "Bricolage Grotesque", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+/* Tonos: cada apartado cambia de fondo y sus textos se adaptan */
+.tono-oscuro, .tono-amarillo, .tono-naranja { background: var(--fondo); color: var(--tinta); }
+.tono-oscuro { --fondo: #33200f; --tinta: #fff9e6; --suave: #dcc8a6; }
+.tono-amarillo { --fondo: #ffdf94; --ficha: #fff9e6; --suave: #6b5439; }
+.tono-naranja { --fondo: #ffb04a; --acento: #fff9e6; --suave: #593a18; }
 /* Las piezas desordenadas no deben crear scroll horizontal */
 main { overflow-x: clip; }
 li { list-style: none; }
@@ -78,7 +84,7 @@ h2 { font-size: var(--texto); font-weight: 600; margin-bottom: 22px; }
 @keyframes salir { to { opacity: 0; transform: translate(calc(var(--corrido) * 9), calc(var(--caido) * 9)) rotate(calc(var(--giro) * 7)); } }
 .entrada { height: 100%; will-change: transform; }
 
-.tarjeta { position: relative; height: 100%; padding: 22px; cursor: pointer; transition: transform .6s var(--suavidad), opacity .4s; }
+.tarjeta { --fondo: #fff9e6; --tinta: #33200f; --suave: #76614b; color: var(--tinta); position: relative; height: 100%; padding: 22px; cursor: pointer; transition: transform .6s var(--suavidad), opacity .4s; }
 .abierto .tarjeta { cursor: auto; }
 .fondo { position: absolute; inset: 0; background: var(--ficha); transform-origin: 0 0; }
 .resumen { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
@@ -127,8 +133,8 @@ h3 { font-size: 27px; font-weight: 650; line-height: 1.12; letter-spacing: -.02e
 .activo .ver-detalle { background-size: 100% 100%; }
 
 /* Con una herramienta elegida: bajan los proyectos que no la usan (al señalarlos se leen mejor) */
-.filtrado li:not(.coincide, .abierto) > .entrada > .tarjeta { opacity: .28; }
-.filtrado li:not(.coincide, .abierto) > .entrada > .tarjeta:is(:hover, :focus-within) { opacity: .65; }
+.filtrado li:not(.coincide, .abierto) > .entrada > .tarjeta { opacity: .45; }
+.filtrado li:not(.coincide, .abierto) > .entrada > .tarjeta:is(:hover, :focus-within) { opacity: .8; }
 .filtrado .coincide .proyecto-boton { color: var(--tinta); }
 .filtrado .coincide .marca { background-size: 100% 100%; }
 .filtro { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; padding: 8px 0; margin-bottom: 10px; background: var(--fondo); }
@@ -191,7 +197,7 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .camino-riel { --linea: max(120px, min(42vh, 100vh - 430px)); position: relative; width: max-content; padding: 0 var(--margen); will-change: transform; }
 #camino-lista { position: relative; display: flex; align-items: flex-start; }
 .camino-linea { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--linea) + 24px); overflow: visible; }
-.camino-linea path { fill: none; stroke: var(--acento); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.camino-linea path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .momento { position: relative; flex: none; width: 80vw; padding: calc(var(--linea) + 46px) 34px 0 0; }
 .momento.grande { width: max-content; max-width: calc(100vw - 2 * var(--margen)); padding-right: 0; }
 .cubo {
@@ -222,7 +228,7 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .zona-certificados { display: grid; gap: 50px; align-items: center; padding: 14vh var(--margen) 18vh; }
 .zona-certificados h2 { font-size: clamp(34px, 4.6vw, 76px); font-weight: 750; line-height: 1; letter-spacing: -.02em; margin-bottom: .35em; }
 .zona-certificados p { max-width: 30em; }
-.boton { display: inline-block; margin-top: 26px; padding: 14px 24px; background: var(--acento); color: var(--tinta); font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
+.boton { display: inline-block; margin-top: 26px; padding: 14px 24px; background: var(--acento); color: var(--cafe); font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
 .boton:hover, .boton:focus-visible { background: var(--tinta); color: var(--fondo); }
 .pila { display: grid; justify-self: center; width: min(100%, 520px); padding: 6%; }
 .pila img { grid-area: 1 / 1; display: block; width: 100%; height: auto; border: 1px solid var(--suave); transition: transform .7s var(--suavidad); }
@@ -236,7 +242,10 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .zona-certificados:is(:hover, :focus-within) .pila img:nth-child(4) { transform: translate(6%, 6%); }
 
 /* ---------- Página de certificados ---------- */
-.pagina { padding: var(--margen) var(--margen) 14vh; }
+.pagina { padding: var(--margen) var(--margen) 0; }
+.banda { margin: 9vh calc(-1 * var(--margen)) 0; padding: 10vh var(--margen) 12vh; }
+.banda + .banda { margin-top: 0; }
+.pagina .banda > h2 { margin-top: 0; }
 .pagina h1 { font-size: clamp(44px, 8vw, 128px); line-height: 1; letter-spacing: -.02em; margin: .45em 0 .2em; }
 .pagina h2 { font-size: clamp(26px, 3vw, 44px); line-height: 1.1; margin: 1.4em 0 .8em; }
 .papeles { display: grid; gap: 44px 34px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
@@ -260,26 +269,23 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .visor-pie .enlaces { gap: 6px 24px; }
 
 /* ---------- Sobre mí: tiras en la página principal ---------- */
-.zona-sobre-mi { padding-top: 6vh; }
 .tiras { display: grid; gap: 8px; justify-items: start; }
-.tira { display: block; padding: .3em .55em; background: var(--ficha); font-size: clamp(22px, 2.5vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; will-change: transform; }
+.tira { display: block; color: var(--cafe); padding: .3em .55em; background: var(--ficha); font-size: clamp(22px, 2.5vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; will-change: transform; }
 
 /* ---------- Página Sobre mí y contacto ---------- */
 .presentacion { display: grid; }
 .foto { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-top: 22px; background: var(--ficha); touch-action: pan-y; }
 .foto img { display: block; width: 100%; height: 100%; }
 .en-piezas img { opacity: 0; }
-.pieza { pointer-events: none; position: absolute; width: calc(100% / 6 + .5px); height: calc(100% / 6 + .5px); background-size: 600% 600%; visibility: hidden; will-change: transform; }
-.en-piezas .pieza { visibility: visible; }
+.pieza { pointer-events: none; position: absolute; width: calc(100% / 6 + .5px); height: calc(100% / 6 + .5px); background-size: 600% 600%; visibility: hidden; }
+.en-piezas .pieza { visibility: visible; will-change: transform; }
 .sobre-mi-texto { max-width: 36em; margin-top: 1.3em; font-size: clamp(20px, 1.9vw, 31px); line-height: 1.4; }
 .sobre-mi-texto p + p { margin-top: .8em; }
 .palabra { display: inline-block; animation: llegar .9s var(--suavidad) both; animation-delay: calc(var(--n) * 9ms); }
-.listas { display: grid; gap: 40px 44px; margin-top: 9vh; }
+.listas { display: grid; gap: 40px 44px; }
 .pagina .listas h2 { font-size: 1.25em; font-weight: 650; margin: 0 0 .7em; }
 .listas li { line-height: 1.4; }
 .listas li + li { margin-top: .6em; }
-.pagina.sobre-mi { padding-bottom: 0; }
-.contacto { --acento: var(--fondo); margin: 14vh calc(-1 * var(--margen)) 0; padding: 11vh var(--margen) 13vh; background: #ffb04a; }
 .pagina .contacto h2 { font-size: clamp(34px, 4.6vw, 76px); font-weight: 750; line-height: 1; letter-spacing: -.02em; margin: 0 0 .35em; }
 .contacto .correo { margin: 5vh 0 4vh; font-size: clamp(19px, 6.2vw, 76px); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
 

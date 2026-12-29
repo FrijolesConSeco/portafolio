@@ -19,7 +19,7 @@ Casi todos los textos están en `js/datos.js`, con comentarios que explican cóm
 - **Certificado nuevo:** guarda dos imágenes en `img/certificados/`: `nombre.webp` (grande) y `nombre-mini.webp` (640 px de ancho). Luego copia un bloque de `certificados` o `idiomas` en `js/datos.js`.
 - **Herramienta nueva:** guarda su logo en `img/herramientas/` y agrégalo en `ICONOS`.
 - **Foto:** reemplaza `img/foto.webp` por otra imagen cuadrada.
-- **Colores:** están al inicio de `css/estilos.css`.
+- **Colores:** están al inicio de `css/estilos.css`. El fondo de cada apartado se cambia en el HTML con `tono-oscuro`, `tono-amarillo` o `tono-naranja`.
 
 ## Archivos
 

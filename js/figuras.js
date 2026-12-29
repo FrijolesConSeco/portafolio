@@ -121,6 +121,11 @@ const Figuras = (() => {
   }
 
   return {
+    // Milisegundos que el dibujo seguirá quieto (0 si se está moviendo)
+    pausa(ms) {
+      const t = ms % 6000;
+      return t >= 2000 && t < 5000 ? 5000 - t : 0;
+    },
     // Crea la imagen de un proyecto: la captura si existe; si no, un lienzo
     crear(proyecto) {
       if (proyecto.captura) {

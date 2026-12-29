@@ -26,7 +26,7 @@
       <noscript><p>Esta página necesita JavaScript para mostrar mis proyectos. También puedes verme en <a href="https://github.com/FrijolesConSeco">GitHub</a>.</p></noscript>
     </section>
 
-    <section class="proyectos" id="proyectos" tabindex="-1">
+    <section class="proyectos tono-oscuro" id="proyectos" tabindex="-1">
       <h2>Proyectos</h2>
       <div class="filtro" id="filtro" hidden>
         <span class="filtro-texto" id="filtro-texto"></span>
@@ -39,13 +39,13 @@
       </div>
     </section>
 
-    <section class="zona-herramientas" id="herramientas">
+    <section class="zona-herramientas tono-amarillo" id="herramientas">
       <h2>Herramientas</h2>
       <p class="ayuda">Elige una y te muestro en qué proyectos la usé.</p>
       <div class="estante" id="estante"></div>
     </section>
 
-    <section class="camino" id="camino">
+    <section class="camino tono-naranja" id="camino">
       <div class="camino-fija" id="camino-fija">
         <h2>Mi camino</h2>
         <div class="camino-riel" id="camino-riel">
@@ -64,7 +64,7 @@
       <a class="pila" id="pila" href="certificados.html" tabindex="-1" aria-hidden="true"></a>
     </section>
 
-    <section class="zona-certificados zona-sobre-mi" id="sobre-mi">
+    <section class="zona-certificados zona-sobre-mi tono-oscuro" id="sobre-mi">
       <div>
         <h2>Sobre mí</h2>
         <p>Quién soy, qué me interesa y cómo escribirme.</p>
@@ -73,6 +73,9 @@
       <ul class="tiras" id="tiras" role="list"></ul>
     </section>
   </main>
+
+  <!-- Adelanta la carga de las otras páginas al acercarse a su botón -->
+  <script type="speculationrules">{"prefetch": [{"urls": ["certificados.html", "sobre-mi.html"], "eagerness": "moderate"}]}</script>
 
   <!-- El orden importa: primero los datos, luego los efectos y al final main.js -->
   <script defer src="js/datos.js"></script>

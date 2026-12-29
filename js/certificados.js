@@ -29,7 +29,7 @@
     img.src = ruta(c, true);
     img.alt = "";
     img.width = 640; img.height = c.medidas ? Math.round(640 * c.medidas[1] / c.medidas[0]) : 495;
-    if (i > 5 || c.medidas) img.loading = "lazy";
+    if (i > 3 || c.medidas) img.loading = "lazy";
     textos.append(crear("strong", "", c.titulo), crear("span", "", `${c.de}, ${c.fecha}`));
     if (c.nota) textos.append(crear("span", "", c.nota));
     boton.type = "button";

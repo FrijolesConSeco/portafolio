@@ -13,7 +13,7 @@ const VistaPrevia = (() => {
 
   const o = { x: 0, y: 0, vx: 0, vy: 0 }; // desplazamiento por el cursor
   const meta = { x: 0, y: 0 };
-  let proyecto = null, imagen = null, inicio = 0, hueco = null, enPantalla = false, pausaHasta = 0;
+  let proyecto = null, imagen = null, inicio = 0, hueco = null, enPantalla = false, pausaHasta = 0, alarma = 0;
 
   function paso(dt, ahora) {
     if (!enPantalla || !imagen) return false;
@@ -25,7 +25,14 @@ const VistaPrevia = (() => {
       lienzo.style.transform = o.x || o.y ? `translate(${o.x.toFixed(2)}px, ${o.y.toFixed(2)}px) rotate(${limitar(o.vx * 0.02, -5, 5).toFixed(2)}deg)` : "";
     }
     Figuras.pintar(imagen, proyecto, ahora - inicio);
-    return !QUIETO;
+    if (QUIETO) return false;
+    if (o.x !== meta.x || o.y !== meta.y) return true;
+    if (imagen.tagName !== "CANVAS") return false;
+    // Con el dibujo quieto, el bucle duerme hasta que toque moverse
+    const espera = Figuras.pausa(ahora - inicio);
+    clearTimeout(alarma);
+    if (espera) alarma = setTimeout(despertar, espera);
+    return !espera;
   }
   const despertar = () => Bucle.activar(paso);
 
@@ -43,6 +50,7 @@ const VistaPrevia = (() => {
       const r = caja.getBoundingClientRect();
       meta.x = limitar((e.clientX - r.left - r.width / 2) * 0.04, -16, 16);
       meta.y = limitar((e.clientY - r.top - r.height / 2) * 0.04, -14, 14);
+      despertar();
     }, { passive: true });
   }
   new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; if (enPantalla) despertar(); }, { rootMargin: "80px" }).observe(caja);
@@ -66,6 +74,7 @@ const VistaPrevia = (() => {
       meta.x = meta.y = 0;
       lienzo.style.transform = "";
       colocar();
+      despertar();
     },
     // Dibuja una vez en el tamaño nuevo y espera a que termine el viaje
     pausar(ms) {
