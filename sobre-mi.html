@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre mí y contacto, Jose Fabrizio Castillo Mayorca</title>
+  <meta name="description" content="Quién es Jose Fabrizio Castillo Mayorca, qué le interesa y sus datos de contacto: correo, LinkedIn o GitHub.">
+  <meta name="theme-color" content="#fff9e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb04a' d='M4 4h24v24H4z'/%3E%3Cpath fill='%2333200f' d='m13 9 17 4-4 17-17-4z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pagina sobre-mi">
+    <a class="enlace" href="index.html#sobre-mi">Volver al portafolio</a>
+    <div class="presentacion">
+      <h1>Sobre mí</h1>
+      <div class="foto" id="foto"><img src="img/foto.webp" alt="Foto de Jose Fabrizio Castillo Mayorca" width="960" height="960"></div>
+      <div class="sobre-mi-texto" id="sobre-mi-texto"></div>
+    </div>
+    <div class="listas" id="listas"></div>
+
+    <section class="contacto" id="contacto">
+      <h2>Contacto</h2>
+      <p id="contacto-texto"></p>
+      <p class="correo"><a class="enlace" id="correo"></a></p>
+      <p class="enlaces" id="contacto-enlaces"><button type="button" class="enlace" id="copiar">Copiar correo</button></p>
+      <p class="solo-lector" id="copiar-aviso" role="status"></p>
+    </section>
+    <noscript><p>Esta página necesita JavaScript. También puedes verme en <a href="https://github.com/FrijolesConSeco">GitHub</a>.</p></noscript>
+  </main>
+
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/fisica.js"></script>
+  <script defer src="js/enlaces.js"></script>
+  <script defer src="js/foto.js"></script>
+  <script defer src="js/sobre-mi.js"></script>
+</body>
+</html>

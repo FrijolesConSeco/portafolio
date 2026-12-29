@@ -1,0 +1,2 @@
+github, linkedin: Devicon (MIT), https://devicon.dev (texto de la licencia en ../herramientas/LICENCIAS.txt)
+correo: dibujo propio

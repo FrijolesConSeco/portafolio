@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificados de Jose Fabrizio Castillo Mayorca</title>
+  <meta name="description" content="Certificados de Jose Fabrizio Castillo Mayorca en bases de datos, inteligencia artificial, Python, Linux, Excel e inglés.">
+  <meta name="theme-color" content="#fff9e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb04a' d='M4 4h24v24H4z'/%3E%3Cpath fill='%2333200f' d='m13 9 17 4-4 17-17-4z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pagina">
+    <a class="enlace" href="index.html#certificados">Volver al portafolio</a>
+    <h1>Certificados</h1>
+    <p class="ayuda">Elige uno para verlo en grande. Los cursos se pueden verificar en Coursera.</p>
+    <h2>Cursos</h2>
+    <ul class="papeles" id="papeles" role="list"></ul>
+    <h2>Idiomas</h2>
+    <ul class="papeles idiomas" id="papeles-idiomas" role="list"></ul>
+    <noscript><p>Esta página necesita JavaScript para mostrar los certificados.</p></noscript>
+  </main>
+
+  <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+    <div class="visor-caja">
+      <img id="visor-foto" alt="" width="1650" height="1275">
+      <div class="visor-pie">
+        <div>
+          <h2 id="visor-titulo"></h2>
+          <p id="visor-datos"></p>
+        </div>
+        <div class="enlaces">
+          <a class="enlace" id="visor-verificar" target="_blank" rel="noopener">Verificar en Coursera</a>
+          <button type="button" class="enlace" id="visor-antes">Anterior</button>
+          <button type="button" class="enlace" id="visor-despues">Siguiente</button>
+          <button type="button" class="enlace" id="visor-cerrar">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/fisica.js"></script>
+  <script defer src="js/certificados.js"></script>
+</body>
+</html>

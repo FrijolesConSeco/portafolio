@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jose Fabrizio Castillo Mayorca</title>
+  <meta name="description" content="Portafolio de Jose Fabrizio Castillo Mayorca, estudiante de Ingeniería de Sistemas de Información en la UPC enfocado en datos.">
+  <meta name="theme-color" content="#fff9e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb04a' d='M4 4h24v24H4z'/%3E%3Cpath fill='%2333200f' d='m13 9 17 4-4 17-17-4z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+  <main>
+    <section class="portada" id="inicio">
+      <h1>
+        <span class="solo-lector" id="nombre-texto">Jose Fabrizio Castillo Mayorca</span>
+        <span id="nombre" aria-hidden="true"></span>
+      </h1>
+      <div>
+        <p class="portada-texto" id="portada-texto"></p>
+        <p class="enlaces" id="portada-enlaces"></p>
+      </div>
+      <noscript><p>Esta página necesita JavaScript para mostrar mis proyectos. También puedes verme en <a href="https://github.com/FrijolesConSeco">GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="proyectos" id="proyectos" tabindex="-1">
+      <h2>Proyectos</h2>
+      <div class="filtro" id="filtro" hidden>
+        <span class="filtro-texto" id="filtro-texto"></span>
+        <button type="button" class="enlace" id="filtro-quitar" aria-describedby="filtro-texto">Quitar filtro</button>
+        <button type="button" class="enlace" id="filtro-otra">Elegir otra</button>
+      </div>
+      <div class="matriz" id="matriz">
+        <ul id="lista-proyectos" role="list"></ul>
+        <div class="vista" id="vista"></div>
+      </div>
+    </section>
+
+    <section class="zona-herramientas" id="herramientas">
+      <h2>Herramientas</h2>
+      <p class="ayuda">Elige una y te muestro en qué proyectos la usé.</p>
+      <div class="estante" id="estante"></div>
+    </section>
+
+    <section class="camino" id="camino">
+      <div class="camino-fija" id="camino-fija">
+        <h2>Mi camino</h2>
+        <div class="camino-riel" id="camino-riel">
+          <svg class="camino-linea" id="camino-linea" aria-hidden="true"><path/></svg>
+          <ol id="camino-lista" role="list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="zona-certificados" id="certificados">
+      <div>
+        <h2>Certificados</h2>
+        <p id="certificados-texto"></p>
+        <a class="boton" href="certificados.html">Ver certificados</a>
+      </div>
+      <a class="pila" id="pila" href="certificados.html" tabindex="-1" aria-hidden="true"></a>
+    </section>
+
+    <section class="zona-certificados zona-sobre-mi" id="sobre-mi">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Quién soy, qué me interesa y cómo escribirme.</p>
+        <a class="boton" href="sobre-mi.html">Sobre mí y contacto</a>
+      </div>
+      <ul class="tiras" id="tiras" role="list"></ul>
+    </section>
+  </main>
+
+  <!-- El orden importa: primero los datos, luego los efectos y al final main.js -->
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/fisica.js"></script>
+  <script defer src="js/nombre.js"></script>
+  <script defer src="js/figuras.js"></script>
+  <script defer src="js/matriz.js"></script>
+  <script defer src="js/vista-previa.js"></script>
+  <script defer src="js/herramientas.js"></script>
+  <script defer src="js/proyectos.js"></script>
+  <script defer src="js/orden-scroll.js"></script>
+  <script defer src="js/camino.js"></script>
+  <script defer src="js/enlaces.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
