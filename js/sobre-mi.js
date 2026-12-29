@@ -47,6 +47,5 @@
     espera = setTimeout(() => { copiar.textContent = "Copiar correo"; aviso.textContent = ""; }, 2500);
   });
 
-  iniciarFoto();
   iniciarEnlaces(true);
 })();

@@ -41,7 +41,7 @@ Casi todos los textos están en `js/datos.js`, con comentarios que explican cóm
 | `js/barra.js` | Barra superior y menú en celular |
 | `js/enlaces.js` | Enlaces que reaccionan al cursor |
 | `js/certificados.js` | Lista y visor de certificados |
-| `js/sobre-mi.js`, `js/foto.js` | Textos de Sobre mí y foto en piezas |
+| `js/sobre-mi.js` | Textos de Sobre mí y contacto |
 | `img/`, `fuentes/` | Imágenes, logos y tipografía |
 
 Las licencias de los logos están en `img/herramientas/LICENCIAS.txt` y `img/redes/LICENCIAS.txt`.

@@ -278,11 +278,8 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 
 /* ---------- Página Sobre mí y contacto ---------- */
 .presentacion { display: grid; }
-.foto { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-top: 22px; background: var(--ficha); touch-action: pan-y; }
+.foto { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-top: 22px; background: var(--ficha); }
 .foto img { display: block; width: 100%; height: 100%; }
-.en-piezas img { opacity: 0; }
-.pieza { pointer-events: none; position: absolute; width: calc(100% / 6 + .5px); height: calc(100% / 6 + .5px); background-size: 600% 600%; visibility: hidden; }
-.en-piezas .pieza { visibility: visible; will-change: transform; }
 .sobre-mi-texto { max-width: 36em; margin-top: 1.3em; font-size: clamp(20px, 1.9vw, 31px); line-height: 1.4; }
 .sobre-mi-texto p + p { margin-top: .8em; }
 .palabra { display: inline-block; animation: llegar .9s var(--suavidad) both; animation-delay: calc(var(--n) * 9ms); }
