@@ -13,6 +13,19 @@
 <body>
   <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
 
+  <nav class="barra tono-oscuro" id="barra" aria-label="Principal">
+    <a class="barra-nombre" href="#inicio">Jose Castillo</a>
+    <button type="button" class="barra-boton" id="barra-boton" aria-expanded="false" aria-controls="barra-lista">Menú</button>
+    <ul class="barra-lista" id="barra-lista" role="list">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#herramientas">Herramientas</a></li>
+      <li><a href="#camino">Mi camino</a></li>
+      <li><a href="certificados.html">Certificados</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="sobre-mi.html#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
   <main>
     <section class="portada" id="inicio">
       <h1>
@@ -20,6 +33,7 @@
         <span id="nombre" aria-hidden="true"></span>
       </h1>
       <div>
+        <p class="puesto" id="puesto"></p>
         <p class="portada-texto" id="portada-texto"></p>
         <p class="enlaces" id="portada-enlaces"></p>
       </div>
@@ -54,27 +68,9 @@
         </div>
       </div>
     </section>
-
-    <section class="zona-certificados" id="certificados">
-      <div>
-        <h2>Certificados</h2>
-        <p id="certificados-texto"></p>
-        <a class="boton" href="certificados.html">Ver certificados</a>
-      </div>
-      <a class="pila" id="pila" href="certificados.html" tabindex="-1" aria-hidden="true"></a>
-    </section>
-
-    <section class="zona-certificados zona-sobre-mi tono-oscuro" id="sobre-mi">
-      <div>
-        <h2>Sobre mí</h2>
-        <p>Quién soy, qué me interesa y cómo escribirme.</p>
-        <a class="boton" href="sobre-mi.html">Sobre mí y contacto</a>
-      </div>
-      <ul class="tiras" id="tiras" role="list"></ul>
-    </section>
   </main>
 
-  <!-- Adelanta la carga de las otras páginas al acercarse a su botón -->
+  <!-- Adelanta la carga de las otras páginas al acercarse a su enlace -->
   <script type="speculationrules">{"prefetch": [{"urls": ["certificados.html", "sobre-mi.html"], "eagerness": "moderate"}]}</script>
 
   <!-- El orden importa: primero los datos, luego los efectos y al final main.js -->
@@ -90,5 +86,6 @@
   <script defer src="js/camino.js"></script>
   <script defer src="js/enlaces.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/barra.js"></script>
 </body>
 </html>

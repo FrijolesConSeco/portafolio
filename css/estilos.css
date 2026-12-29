@@ -13,12 +13,13 @@
   --acento: #ffb04a;
   --ficha: #ffefc6;
   --cafe: #33200f; /* texto sobre naranja, no cambia con el tono */
+  --barra: 52px; /* alto de la barra superior */
   --margen: clamp(20px, 4.5vw, 72px);
   --texto: clamp(17px, 1.3vw, 20px);
   --suavidad: cubic-bezier(.2, .8, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { overflow-x: clip; background: var(--fondo); }
+html { overflow-x: clip; scroll-padding-top: var(--barra); background: var(--fondo); }
 body {
   color: var(--tinta);
   font: 400 var(--texto)/1.5 "Bricolage Grotesque", sans-serif;
@@ -52,10 +53,31 @@ section:focus { outline: none; }
 .enlace img { width: 1.35em; height: 1.35em; margin-right: .5em; vertical-align: -.3em; }
 .enlaces { display: flex; flex-wrap: wrap; gap: 10px 30px; }
 
+/* ---------- Barra superior ---------- */
+.barra { position: sticky; top: 0; z-index: 10; height: var(--barra); padding: 0 var(--margen); display: flex; align-items: center; justify-content: space-between; font-size: 17px; }
+.barra a, .barra-boton { color: inherit; font: inherit; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.barra-nombre { font-size: 19px; padding: 8px 0; }
+.barra :focus-visible { outline-offset: 0; }
+.barra-lista a { display: block; padding: 5px 12px; background: linear-gradient(var(--acento), var(--acento)) 0 100% / 100% 0 no-repeat; transition: background-size .25s var(--suavidad), color .25s; }
+.barra-lista a[aria-current] { background-size: 100% 100%; color: var(--cafe); }
+/* En Sobre mí, al llegar a Contacto se marca solo Contacto */
+.barra-lista:has([aria-current="true"]) [aria-current="page"]:not(:hover) { background-size: 100% 0; color: inherit; }
+.barra-boton { padding: 8px 14px; margin-right: -14px; background: none; border: 0; cursor: pointer; }
+@media (hover: hover) { .barra-lista a:not([aria-current]):hover { background-size: 100% 4px; } }
+@media (min-width: 760px) {
+  .barra-boton { display: none; }
+  .barra-lista { display: flex; gap: 4px; margin-right: -12px; }
+}
+@media (max-width: 759px) {
+  .barra-lista { position: absolute; inset: 100% 0 auto; padding: 6px calc(var(--margen) - 12px) 18px; background: var(--fondo); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: transform .25s var(--suavidad), opacity .2s, visibility .2s; }
+  .abierta .barra-lista { visibility: visible; opacity: 1; transform: none; }
+  .barra-lista a { padding: 10px 12px; font-size: 20px; }
+}
+
 /* ---------- Portada ---------- */
 .portada {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--barra));
+  min-height: calc(100svh - var(--barra));
   padding: var(--margen);
   display: flex;
   flex-direction: column;
@@ -68,8 +90,11 @@ h1 { font-weight: 750; touch-action: pan-y; user-select: none; -webkit-user-sele
 .hueco { display: inline-block; position: relative; }
 .hueco::before { content: ""; position: absolute; z-index: -1; inset: 16% 3% 12%; background: var(--acento); opacity: var(--vacio, 0); }
 .letra { display: inline-block; will-change: transform; }
+.puesto { width: fit-content; margin-bottom: .8em; padding: .35em .6em; background: var(--acento); color: var(--cafe); font-size: clamp(20px, 2.1vw, 34px); font-weight: 650; line-height: 1.2; text-wrap: balance; }
 .portada-texto { max-width: 34em; }
 .portada .enlaces { margin-top: 22px; }
+
+@media (min-width: 760px) and (max-height: 750px) { .portada { padding-block: 24px; } }
 
 /* ---------- Proyectos: matriz de fichas ---------- */
 .proyectos { padding: 10vh var(--margen) 20vh; }
@@ -137,7 +162,7 @@ h3 { font-size: 27px; font-weight: 650; line-height: 1.12; letter-spacing: -.02e
 .filtrado li:not(.coincide, .abierto) > .entrada > .tarjeta:is(:hover, :focus-within) { opacity: .8; }
 .filtrado .coincide .proyecto-boton { color: var(--tinta); }
 .filtrado .coincide .marca { background-size: 100% 100%; }
-.filtro { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; padding: 8px 0; margin-bottom: 10px; background: var(--fondo); }
+.filtro { position: sticky; top: var(--barra); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; padding: 8px 0; margin-bottom: 10px; background: var(--fondo); }
 .filtro[hidden] { display: none; }
 .filtro-texto { display: flex; align-items: center; gap: .5em; font-weight: 600; }
 .filtro .icono { width: 1.5em; height: 1.5em; }
@@ -192,9 +217,9 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 @media (hover: hover) { button.carta:hover { background-size: 100% 100%; } }
 
 /* ---------- Mi camino: se recorre de lado y la línea se endereza ---------- */
-.camino-fija { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 5vh; overflow: hidden; }
+.camino-fija { position: sticky; top: var(--barra); height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra)); padding-top: 5vh; overflow: hidden; }
 .camino h2 { margin: 0 var(--margen); }
-.camino-riel { --linea: max(120px, min(42vh, 100vh - 430px)); position: relative; width: max-content; padding: 0 var(--margen); will-change: transform; }
+.camino-riel { --linea: max(120px, min(42vh, 100vh - 430px - var(--barra))); position: relative; width: max-content; padding: 0 var(--margen); will-change: transform; }
 #camino-lista { position: relative; display: flex; align-items: flex-start; }
 .camino-linea { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--linea) + 24px); overflow: visible; }
 .camino-linea path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
@@ -224,23 +249,6 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .quieto .momento { width: min(100%, 26em); }
 .quieto .momento.grande { width: 100%; }
 
-/* ---------- Certificados: pila en la página principal ---------- */
-.zona-certificados { display: grid; gap: 50px; align-items: center; padding: 14vh var(--margen) 18vh; }
-.zona-certificados h2 { font-size: clamp(34px, 4.6vw, 76px); font-weight: 750; line-height: 1; letter-spacing: -.02em; margin-bottom: .35em; }
-.zona-certificados p { max-width: 30em; }
-.boton { display: inline-block; margin-top: 26px; padding: 14px 24px; background: var(--acento); color: var(--cafe); font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
-.boton:hover, .boton:focus-visible { background: var(--tinta); color: var(--fondo); }
-.pila { display: grid; justify-self: center; width: min(100%, 520px); padding: 6%; }
-.pila img { grid-area: 1 / 1; display: block; width: 100%; height: auto; border: 1px solid var(--suave); transition: transform .7s var(--suavidad); }
-.pila img:nth-child(1) { transform: translate(-7%, 6%) rotate(-9deg); }
-.pila img:nth-child(2) { transform: translate(8%, 3%) rotate(7deg); }
-.pila img:nth-child(3) { transform: translate(-3%, -6%) rotate(-4deg); }
-.pila img:nth-child(4) { transform: rotate(2deg); }
-.zona-certificados:is(:hover, :focus-within) .pila img:nth-child(1) { transform: translate(-6%, -6%); }
-.zona-certificados:is(:hover, :focus-within) .pila img:nth-child(2) { transform: translate(-2%, -2%); }
-.zona-certificados:is(:hover, :focus-within) .pila img:nth-child(3) { transform: translate(2%, 2%); }
-.zona-certificados:is(:hover, :focus-within) .pila img:nth-child(4) { transform: translate(6%, 6%); }
-
 /* ---------- Página de certificados ---------- */
 .pagina { padding: var(--margen) var(--margen) 0; }
 .banda { margin: 9vh calc(-1 * var(--margen)) 0; padding: 10vh var(--margen) 12vh; }
@@ -267,10 +275,6 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .visor-pie h2 { margin: 0; line-height: 1.25; }
 .visor-pie p { color: var(--suave); }
 .visor-pie .enlaces { gap: 6px 24px; }
-
-/* ---------- Sobre mí: tiras en la página principal ---------- */
-.tiras { display: grid; gap: 8px; justify-items: start; }
-.tira { display: block; color: var(--cafe); padding: .3em .55em; background: var(--ficha); font-size: clamp(22px, 2.5vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; will-change: transform; }
 
 /* ---------- Página Sobre mí y contacto ---------- */
 .presentacion { display: grid; }
@@ -302,17 +306,15 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 }
 /* Computadora: 3 columnas y 2 filas que llenan la pantalla */
 @media (min-width: 1000px) {
-  .zona-certificados { grid-template-columns: 1fr 1fr; }
   .presentacion { grid-template-columns: minmax(0, 1fr) clamp(320px, 31vw, 520px); grid-template-rows: auto 1fr; column-gap: 6vw; }
   .foto { grid-area: 1 / 2 / 3; width: 100%; margin-top: 0; align-self: center; z-index: 1; }
-  .zona-sobre-mi > div { order: 1; } /* al revés que Certificados */
   .listas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .filtro { position: absolute; top: calc(var(--u) * 2); right: var(--margen); padding: 0; margin: 0; font-size: var(--texto); }
   .filtro .enlace { padding: 0; }
   .proyectos {
     position: relative;
-    --u: min(1vw, 1.6vh); /* la letra se adapta al ancho y al alto */
-    min-height: 100vh; min-height: 100svh;
+    --u: min(1vw, (100vh - var(--barra)) * .016); /* la letra se adapta al ancho y al alto */
+    min-height: calc(100vh - var(--barra)); min-height: calc(100svh - var(--barra));
     padding: calc(var(--u) * 2) var(--margen);
     display: flex; flex-direction: column;
     font-size: clamp(14px, calc(var(--u) * 1.12), 18px);
@@ -347,7 +349,7 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 }
 
 /* Laptop baja: cada fila toma solo el alto que necesita, para que entren las dos */
-@media (min-width: 1000px) and (max-height: 800px) {
+@media (min-width: 1000px) and (max-height: 850px) {
   .proyectos { padding-block: 14px; }
   .filtro { top: 14px; }
   h2 { margin-bottom: 8px; }

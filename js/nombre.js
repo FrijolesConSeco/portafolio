@@ -38,7 +38,7 @@ function iniciarNombre() {
     // La línea más larga ocupa todo el ancho; en pantallas bajas, manda el alto
     const filas = [...caja.children];
     const masLarga = Math.max(...filas.map((f) => f.offsetWidth));
-    const cuerpo = Math.min((98.5 * ancho) / masLarga, (innerHeight * 0.62) / (filas.length * 0.92));
+    const cuerpo = Math.min((98.5 * ancho) / masLarga, ((innerHeight - BARRA) * (innerWidth < 760 ? 0.62 : 0.43)) / (filas.length * 0.92));
     filas.forEach((f) => { f.style.fontSize = cuerpo + "px"; });
 
     const base = h1.getBoundingClientRect();

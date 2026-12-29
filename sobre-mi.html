@@ -11,8 +11,21 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <nav class="barra tono-oscuro" id="barra" aria-label="Principal">
+    <a class="barra-nombre" href="index.html#inicio">Jose Castillo</a>
+    <button type="button" class="barra-boton" id="barra-boton" aria-expanded="false" aria-controls="barra-lista">Menú</button>
+    <ul class="barra-lista" id="barra-lista" role="list">
+      <li><a href="index.html#proyectos">Proyectos</a></li>
+      <li><a href="index.html#herramientas">Herramientas</a></li>
+      <li><a href="index.html#camino">Mi camino</a></li>
+      <li><a href="certificados.html">Certificados</a></li>
+      <li><a href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
   <main class="pagina sobre-mi">
-    <a class="enlace" href="index.html#sobre-mi">Volver al portafolio</a>
+    <a class="enlace" href="index.html">Volver al portafolio</a>
     <div class="presentacion">
       <h1>Sobre mí</h1>
       <div class="foto" id="foto"><img src="img/foto.webp" alt="Foto de Jose Fabrizio Castillo Mayorca" width="960" height="960"></div>
@@ -32,6 +45,7 @@
 
   <script defer src="js/datos.js"></script>
   <script defer src="js/fisica.js"></script>
+  <script defer src="js/barra.js"></script>
   <script defer src="js/enlaces.js"></script>
   <script defer src="js/foto.js"></script>
   <script defer src="js/sobre-mi.js"></script>

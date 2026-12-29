@@ -38,6 +38,7 @@ Casi todos los textos están en `js/datos.js`, con comentarios que explican cóm
 | `js/herramientas.js` | Herramientas y sus íconos |
 | `js/orden-scroll.js` | Piezas que se ordenan al bajar |
 | `js/camino.js` | Recorrido horizontal de "Mi camino" |
+| `js/barra.js` | Barra superior y menú en celular |
 | `js/enlaces.js` | Enlaces que reaccionan al cursor |
 | `js/certificados.js` | Lista y visor de certificados |
 | `js/sobre-mi.js`, `js/foto.js` | Textos de Sobre mí y foto en piezas |

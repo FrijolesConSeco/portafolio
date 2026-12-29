@@ -7,7 +7,6 @@ function iniciarOrdenScroll() {
   const zonas = [
     { el: document.getElementById("matriz"), fin: 0.16, tramo: 0.6, demora: 0.02, fuerza: 1, finColumna: 0.68 },
     { el: document.getElementById("estante"), fin: 0.58, tramo: 0.4, demora: 0, fuerza: 0.6, finColumna: 0.8 },
-    { el: document.getElementById("tiras"), fin: 0.68, tramo: 0.34, demora: 0, fuerza: 0.9, finColumna: 0.8 },
   ];
   const piezas = [...document.querySelectorAll("[data-orden]")].map((el) => {
     const n = Number(el.dataset.orden) || 0;
@@ -22,7 +21,7 @@ function iniciarOrdenScroll() {
   function paso(dt) {
     let sigue = false;
     const enMatriz = innerWidth >= 640;
-    for (const z of zonas) z.arriba = z.el.getBoundingClientRect().top / innerHeight;
+    for (const z of zonas) z.arriba = (z.el.getBoundingClientRect().top - BARRA) / innerHeight;
     // Primero se leen todas las posiciones y después se mueve
     const altos = enMatriz ? null : piezas.map((o) => o.ficha.getBoundingClientRect().top);
     piezas.forEach((o, i) => {

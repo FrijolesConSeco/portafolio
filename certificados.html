@@ -11,8 +11,21 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <nav class="barra tono-oscuro" id="barra" aria-label="Principal">
+    <a class="barra-nombre" href="index.html#inicio">Jose Castillo</a>
+    <button type="button" class="barra-boton" id="barra-boton" aria-expanded="false" aria-controls="barra-lista">Menú</button>
+    <ul class="barra-lista" id="barra-lista" role="list">
+      <li><a href="index.html#proyectos">Proyectos</a></li>
+      <li><a href="index.html#herramientas">Herramientas</a></li>
+      <li><a href="index.html#camino">Mi camino</a></li>
+      <li><a href="certificados.html" aria-current="page">Certificados</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="sobre-mi.html#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
   <main class="pagina">
-    <a class="enlace" href="index.html#certificados">Volver al portafolio</a>
+    <a class="enlace" href="index.html">Volver al portafolio</a>
     <h1>Certificados</h1>
     <p class="ayuda">Elige uno para verlo en grande. Los cursos se pueden verificar en Coursera.</p>
     <section class="banda tono-oscuro">
@@ -46,6 +59,7 @@
 
   <script defer src="js/datos.js"></script>
   <script defer src="js/fisica.js"></script>
+  <script defer src="js/barra.js"></script>
   <script defer src="js/certificados.js"></script>
 </body>
 </html>

@@ -67,7 +67,7 @@ function iniciarCamino() {
   }
 
   function paso(dt) {
-    const arriba = seccion.getBoundingClientRect().top, ancho = fija.clientWidth;
+    const arriba = seccion.getBoundingClientRect().top - BARRA, ancho = fija.clientWidth;
     const metaX = limitar(-arriba, 0, viaje);
     // La punta va por delante; mientras la sección entra a la pantalla, empieza a dibujarse
     const entrada = limitar(1 - arriba / (fija.offsetHeight * 0.7), 0, 1);

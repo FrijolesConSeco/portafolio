@@ -3,6 +3,9 @@
 const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CON_MOUSE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+// Alto de la barra superior (--barra en estilos.css)
+const BARRA = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+
 const limitar = (x, min, max) => Math.max(min, Math.min(max, x));
 const azar = (min, max) => min + Math.random() * (max - min);
 

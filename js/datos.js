@@ -61,6 +61,9 @@ const DATOS = {
   // Cada texto es una línea del nombre en la portada
   nombre: ["Jose Fabrizio", "Castillo Mayorca"],
 
+  // Subtítulo de la portada
+  puesto: "Practicante de Información Financiera · Alfin Banco",
+
   portada: "Estudio Ingeniería de Sistemas de Información en la UPC y me enfoco en datos: los limpio, los guardo en bases SQL, entreno modelos y los llevo a reportes.",
 
   // [texto, dirección, ícono de la carpeta img/redes (opcional)]
@@ -116,7 +119,7 @@ const DATOS = {
 
   // Página certificados.html. "imagen" es el nombre del archivo en img/certificados,
   // sin extensión: hacen falta nombre.webp (grande) y nombre-mini.webp (640 px de ancho).
-  // "nota" es opcional. Los 4 primeros forman la pila de la página principal.
+  // "nota" es opcional.
   certificados: [
     {
       titulo: "Databases for Data Scientists",
@@ -186,8 +189,7 @@ const DATOS = {
 
   // Certificados de idiomas: van aparte, al final de certificados.html. Mismos campos;
   // "medidas" es el ancho y alto de la imagen, si no es una hoja echada como las de Coursera.
-  // Sin "verificar" no sale ese enlace. "idiomasTexto" sale en la página principal.
-  idiomasTexto: "También tengo 2 de inglés, de Cambridge y de Idiomas PUCP.",
+  // Sin "verificar" no sale ese enlace.
   idiomas: [
     {
       titulo: "Linguaskill: inglés C1",
@@ -205,10 +207,9 @@ const DATOS = {
     },
   ],
 
-  // Página sobre-mi.html. "adelanto" son las tiras desordenadas de la página principal;
+  // Página sobre-mi.html.
   // "listas" son pares ["Título", [líneas]].
   sobreMi: {
-    adelanto: ["Ciencia de datos", "Automatización", "IA", "Gimnasio y deporte", "Videojuegos"],
     texto: [
       "Soy estudiante de Ingeniería de Sistemas de Información en la UPC, con el 8.º ciclo culminado y en el décimo superior. Me interesé por la ciencia de datos en el curso Business Predictive Analytics, y hoy lo que más me gusta es aplicarla, junto con la automatización, a información financiera y comercial.",
       "He hecho un ETL de ventas con reporte en Power BI, modelos de machine learning y bases de datos en SQL. También me gusta aprender por mi cuenta, sobre todo de inteligencia artificial.",

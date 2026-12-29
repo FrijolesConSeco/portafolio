@@ -157,14 +157,14 @@ function iniciarProyectos() {
       dibujos: [VistaPrevia.marco],
       aparecen: abrir ? [] : fichas.filter((f) => f !== ficha).map((f) => f.li),
       ancla: enPantalla ? null : ficha.li,
-      minimo: abrir ? -Infinity : innerHeight * 0.08,
+      minimo: abrir ? -Infinity : BARRA + innerHeight * 0.04,
     });
     VistaPrevia.pausar(Matriz.DURACION);
 
     // Que quede a la vista
     const behavior = QUIETO ? "auto" : "smooth";
-    if (!enPantalla) { if (abrir) scrollTo({ top: matriz.getBoundingClientRect().top + scrollY - innerHeight * 0.05, behavior }); }
-    else if (Math.abs(seccion.getBoundingClientRect().top) > 4) seccion.scrollIntoView({ behavior });
+    if (!enPantalla) { if (abrir) scrollTo({ top: matriz.getBoundingClientRect().top + scrollY - BARRA - innerHeight * 0.03, behavior }); }
+    else if (Math.abs(seccion.getBoundingClientRect().top - BARRA) > 4) seccion.scrollIntoView({ behavior });
   }
 
   addEventListener("keydown", (ev) => {
@@ -198,7 +198,7 @@ function iniciarProyectos() {
     VistaPrevia.mostrar(primera.p);
     VistaPrevia.pausar(700); // la figura espera a que termine de subir la página
     // Siempre sube hasta el inicio de la sección
-    scrollTo({ top: seccion.getBoundingClientRect().top + scrollY, behavior: QUIETO ? "auto" : "smooth" });
+    scrollTo({ top: seccion.getBoundingClientRect().top + scrollY - BARRA, behavior: QUIETO ? "auto" : "smooth" });
   }
   return { filtrar, hayAbierto: () => Boolean(abierta) };
 }
