@@ -37,7 +37,7 @@ Casi todos los textos están en `js/datos.js`, con comentarios que explican cóm
 | `js/matriz.js`, `js/figuras.js`, `js/vista-previa.js` | Movimiento de las fichas, dibujos animados y vista previa del proyecto |
 | `js/herramientas.js` | Herramientas y sus íconos |
 | `js/orden-scroll.js` | Piezas que se ordenan al bajar |
-| `js/camino.js` | Recorrido horizontal de "Mi camino" |
+| `js/camino.js` | Línea de tiempo de "Mi camino" |
 | `js/barra.js` | Barra superior y menú en celular |
 | `js/enlaces.js` | Enlaces que reaccionan al cursor |
 | `js/certificados.js` | Lista y visor de certificados |

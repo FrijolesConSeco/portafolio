@@ -216,38 +216,29 @@ button.carta { cursor: pointer; background: linear-gradient(var(--acento), var(-
 button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size: 100% 100%; }
 @media (hover: hover) { button.carta:hover { background-size: 100% 100%; } }
 
-/* ---------- Mi camino: se recorre de lado y la línea se endereza ---------- */
-.camino-fija { position: sticky; top: var(--barra); height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra)); padding-top: 5vh; overflow: hidden; }
-.camino h2 { margin: 0 var(--margen); }
-.camino-riel { --linea: max(120px, min(42vh, 100vh - 430px - var(--barra))); position: relative; width: max-content; padding: 0 var(--margen); will-change: transform; }
-#camino-lista { position: relative; display: flex; align-items: flex-start; }
-.camino-linea { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--linea) + 24px); overflow: visible; }
-.camino-linea path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
-.momento { position: relative; flex: none; width: 80vw; padding: calc(var(--linea) + 46px) 34px 0 0; }
-.momento.grande { width: max-content; max-width: calc(100vw - 2 * var(--margen)); padding-right: 0; }
+/* ---------- Mi camino: línea de tiempo; --x es el lugar de la línea ---------- */
+.camino { padding: 10vh var(--margen) 14vh; }
+.camino h2 { margin-bottom: 36px; }
+.camino-caja { --x: 10px; position: relative; }
+.camino-linea { position: absolute; left: calc(var(--x) - 2px); width: 4px; background: rgb(51 32 15 / .2); }
+.camino-linea::before { content: ""; position: absolute; inset: 0; background: var(--tinta); transform: scaleY(var(--avance, 0)); transform-origin: 0 0; will-change: transform; }
+.momento { position: relative; padding: 0 0 clamp(52px, 9vh, 88px) calc(var(--x) + 34px); }
+.momento:last-child { padding-bottom: 0; }
 .cubo {
-  position: absolute; left: 0; top: var(--linea); width: 20px; height: 20px;
-  background: var(--fondo); border: 4px solid var(--suave); transform: rotate(38deg);
+  position: absolute; left: calc(var(--x) - 10px); top: 4px; width: 20px; height: 20px;
+  background: var(--fondo); border: 4px solid var(--suave); transform: rotate(45deg);
   transition: transform .6s var(--suavidad), background-color .3s, border-color .3s;
 }
-.momento-texto { max-width: 32em; line-height: 1.45; transform: translateY(26px) rotate(2deg); transform-origin: 0 0; transition: transform .7s var(--suavidad); }
-.momento:nth-child(even) .momento-texto { transform: translateY(34px) rotate(-2.4deg); }
-.momento.grande:not(:last-child) { padding-right: 9vw; max-width: none; }
-.grande .momento-texto { max-width: none; }
-.cuando { color: var(--suave); }
-.momento h3 { font-size: clamp(24px, min(2.5vw, 4.6vh), 44px); margin: .15em 0 .35em; text-wrap: balance; }
+.cuando { color: var(--suave); font-weight: 600; }
+.momento-texto { max-width: 36em; line-height: 1.45; opacity: .35; transform: translate(26px, 10px) rotate(1.6deg); transform-origin: 0 0; transition: transform .7s var(--suavidad), opacity .5s; }
+.momento:nth-child(even) .momento-texto { transform: translate(34px, 14px) rotate(-1.8deg); }
+.momento h3 { font-size: clamp(25px, 2.5vw, 40px); margin: .1em 0 .3em; text-wrap: balance; }
 .momento p + p { margin-top: .5em; }
-.momento.grande h3 { font-size: clamp(40px, min(10vw, 22vh), 210px); font-weight: 750; line-height: 1; white-space: nowrap; margin-left: .1em; }
+.momento.grande .momento-texto { max-width: none; }
+.momento.grande h3 { font-size: clamp(38px, 8vw, 124px); font-weight: 750; line-height: 1.05; margin-left: .1em; }
 .llego .cubo { background: var(--tinta); border-color: var(--tinta); transform: none; }
-.momento.llego .momento-texto { transform: none; }
+.momento.llego .momento-texto { opacity: 1; transform: none; }
 .grande.llego .marca { background-size: 100% 100%; }
-/* Animaciones desactivadas: sin recorrido, uno al lado del otro o debajo */
-.quieto .camino-fija { position: static; height: auto; padding-block: 8vh; }
-.quieto .camino-linea { display: none; }
-.quieto .camino-riel { --linea: 20px; width: auto; }
-.quieto #camino-lista { flex-wrap: wrap; }
-.quieto .momento { width: min(100%, 26em); }
-.quieto .momento.grande { width: 100%; }
 
 /* ---------- Página de certificados ---------- */
 .pagina { padding: var(--margen) var(--margen) 0; }
@@ -295,11 +286,17 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
   .matriz, .listas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vista { display: block; }
   .abierto { grid-column: 1 / -1; }
-  .momento { width: 44vw; padding-right: 5vw; }
   .grupo { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); }
   .grupo + .grupo { margin-top: 16px; }
   .grupo-nombre { margin: 0; line-height: 56px; }
   .abierto .detalle { grid-template-columns: repeat(min(var(--columnas), 2), minmax(0, 1fr)); }
+}
+/* Mi camino: la fecha pasa a la izquierda de la línea */
+@media (min-width: 760px) {
+  .camino-caja { --x: 27%; }
+  .cuando { position: absolute; left: 0; top: 0; width: calc(var(--x) - 34px); text-align: right; }
+  .momento { padding-left: calc(var(--x) + 44px); }
+  .momento h3 { margin-top: -.12em; }
 }
 /* Computadora: 3 columnas y 2 filas que llenan la pantalla */
 @media (min-width: 1000px) {
@@ -363,6 +360,7 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
   .abierto .ver-detalle { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .camino-linea::before { transform: none; }
   *, *::before { transition: none !important; }
   .hay-activo .tarjeta { transform: none !important; }
   .abierto .detalle > *, .papeles li, .palabra { animation: none; }
