@@ -1,13 +1,13 @@
-/* PORTADA: las letras del nombre empiezan fuera de lugar y se ordenan.
-   Después, el cursor (o el scroll en celular) las aparta y vuelven solas.
+/* PORTADA: el nombre aparece ya ordenado.
+   El cursor (o el scroll en celular) aparta las letras y vuelven solas.
    El hueco naranja marca el sitio de cada letra. */
 function iniciarNombre() {
   const h1 = document.querySelector("h1");
   const caja = document.getElementById("nombre");
   const puntero = { x: 0, y: 0, dentro: false };
-  let letras = [], inicio = 0, anchoVentana = innerWidth;
+  let letras = [], anchoVentana = innerWidth;
 
-  function armar(desordenar) {
+  function armar() {
     caja.textContent = "";
     letras = [];
     const lineas = innerWidth < 760 ? DATOS.nombre.join(" ").split(" ") : DATOS.nombre;
@@ -25,12 +25,7 @@ function iniciarNombre() {
         letra.textContent = caracter;
         hueco.append(letra);
         linea.append(hueco);
-        letras.push({
-          hueco, letra,
-          x: desordenar ? azar(-ancho * 0.2, ancho * 0.2) : 0,
-          y: desordenar ? azar(-90, 160) : 0,
-          r: desordenar ? azar(-50, 50) : 0,
-        });
+        letras.push({ hueco, letra, x: 0, y: 0, r: 0 });
       }
       caja.append(linea);
     }
@@ -48,11 +43,9 @@ function iniciarNombre() {
       o.cy = r.top - base.top + r.height / 2;
       o.alto = r.height;
     }
-    inicio = performance.now();
-    if (!QUIETO) Bucle.activar(paso);
   }
 
-  function paso(dt, ahora) {
+  function paso(dt) {
     const base = h1.getBoundingClientRect();
     const px = puntero.x - base.left, py = puntero.y - base.top;
     let sigue = false;
@@ -65,12 +58,9 @@ function iniciarNombre() {
         mx = (dx / d) * empuje;
         my = (dy / d) * empuje;
       }
-      // Al cargar se ordenan de izquierda a derecha
-      if (ahora - inicio > 450 + o.cx * 0.35) {
-        resorte(o, "x", mx, 60, 12, dt);
-        resorte(o, "y", my, 60, 12, dt);
-        resorte(o, "r", mx * 0.28, 60, 12, dt);
-      } else sigue = true;
+      resorte(o, "x", mx, 60, 12, dt);
+      resorte(o, "y", my, 60, 12, dt);
+      resorte(o, "r", mx * 0.28, 60, 12, dt);
 
       const lejos = Math.hypot(o.x, o.y);
       const quieta = lejos < 0.1 && Math.abs(o.r) < 0.05 && Math.hypot(o.vx || 0, o.vy || 0) < 0.5 && !mx && !my;
@@ -118,8 +108,9 @@ function iniciarNombre() {
   addEventListener("resize", () => {
     if (innerWidth === anchoVentana) return; // en celular la barra del navegador cambia solo el alto
     anchoVentana = innerWidth;
-    armar(false);
+    armar();
   });
 
-  document.fonts.load('750 100px "Bricolage Grotesque"').finally(() => armar(!QUIETO));
+  // Avisa cuando el nombre ya tiene su tamaño final
+  return document.fonts.load('750 100px "Bricolage Grotesque"').finally(armar);
 }

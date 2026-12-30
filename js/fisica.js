@@ -7,7 +7,6 @@ const CON_MOUSE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const BARRA = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 
 const limitar = (x, min, max) => Math.max(min, Math.min(max, x));
-const azar = (min, max) => min + Math.random() * (max - min);
 
 const Bucle = {
   tareas: new Set(),

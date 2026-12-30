@@ -48,4 +48,5 @@
   });
 
   iniciarEnlaces(true);
+  LLEGADA.terminar(document.fonts.ready);
 })();

@@ -56,7 +56,8 @@ section:focus { outline: none; }
 /* ---------- Barra superior ---------- */
 .barra { position: sticky; top: 0; z-index: 10; height: var(--barra); padding: 0 var(--margen); display: flex; align-items: center; justify-content: space-between; font-size: 17px; }
 .barra a, .barra-boton { color: inherit; font: inherit; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.barra-nombre { font-size: 19px; padding: 8px 0; }
+.barra-inicio { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+.barra-inicio svg { width: 22px; height: 22px; }
 .barra :focus-visible { outline-offset: 0; }
 .barra-lista a { display: block; padding: 5px 12px; background: linear-gradient(var(--acento), var(--acento)) 0 100% / 100% 0 no-repeat; transition: background-size .25s var(--suavidad), color .25s; }
 .barra-lista a[aria-current] { background-size: 100% 100%; color: var(--cafe); }
@@ -73,6 +74,13 @@ section:focus { outline: none; }
   .abierta .barra-lista { visibility: visible; opacity: 1; transform: none; }
   .barra-lista a { padding: 10px 12px; font-size: 20px; }
 }
+
+/* ---------- Llegada desde otra página a un apartado (llegada.js) ---------- */
+[data-llegada="proyectos"] { background: #33200f; }
+[data-llegada="herramientas"] { background: #ffdf94; }
+[data-llegada="camino"], [data-llegada="contacto"] { background: #ffb04a; }
+[data-llegada] main { opacity: 0; }
+[data-llegada].llego-ya main { opacity: 1; transition: opacity .2s; }
 
 /* ---------- Portada ---------- */
 .portada {
@@ -235,7 +243,7 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 .momento h3 { font-size: clamp(25px, 2.5vw, 40px); margin: .1em 0 .3em; text-wrap: balance; }
 .momento p + p { margin-top: .5em; }
 .momento.grande .momento-texto { max-width: none; }
-.momento.grande h3 { font-size: clamp(38px, 8vw, 124px); font-weight: 750; line-height: 1.05; margin-left: .1em; }
+.momento.grande h3 { font-size: clamp(28px, 3.3vw, 54px); font-weight: 750; line-height: 1.05; margin-left: .1em; }
 .llego .cubo { background: var(--tinta); border-color: var(--tinta); transform: none; }
 .momento.llego .momento-texto { opacity: 1; transform: none; }
 .grande.llego .marca { background-size: 100% 100%; }
@@ -301,7 +309,8 @@ button.carta:focus-visible, button.carta[aria-pressed="true"] { background-size:
 /* Computadora: 3 columnas y 2 filas que llenan la pantalla */
 @media (min-width: 1000px) {
   .presentacion { grid-template-columns: minmax(0, 1fr) clamp(320px, 31vw, 520px); grid-template-rows: auto 1fr; column-gap: 6vw; }
-  .foto { grid-area: 1 / 2 / 3; width: 100%; margin-top: 0; align-self: center; z-index: 1; }
+  /* Arriba y a la altura del título: si se centrara, bajaría cuando JavaScript agrega el texto */
+  .foto { grid-area: 1 / 2 / 3; width: 100%; margin-top: calc(clamp(44px, 8vw, 128px) * .45); align-self: start; z-index: 1; }
   .listas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .filtro { position: absolute; top: calc(var(--u) * 2); right: var(--margen); padding: 0; margin: 0; font-size: var(--texto); }
   .filtro .enlace { padding: 0; }

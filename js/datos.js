@@ -107,12 +107,11 @@ const DATOS = {
     {
       cuando: "Con el 8.º ciclo culminado",
       titulo: "Décimo superior",
-      grande: true,
-      textos: ["Puesto 243 de 3622."],
     },
     {
       cuando: "Desde enero de 2027",
       titulo: "Practicante de Información Financiera",
+      grande: true,
       textos: ["En Alfin Banco."],
     },
   ],

@@ -5,7 +5,8 @@ document.getElementById("portada-texto").textContent = DATOS.portada;
 document.getElementById("portada-enlaces").append(...DATOS.enlaces.map(crearEnlace));
 
 iniciarHerramientas(iniciarProyectos());
-iniciarNombre();
+const nombreListo = iniciarNombre();
 iniciarCamino();
-iniciarOrdenScroll();
 iniciarEnlaces();
+// Al llegar directo a un apartado, las piezas se ordenan ya en su sitio
+LLEGADA.terminar(nombreListo).then(iniciarOrdenScroll);
