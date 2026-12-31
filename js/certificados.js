@@ -1,6 +1,6 @@
 /* CERTIFICADOS (certificados.html): los papeles llegan desordenados y se acomodan.
    Al elegir uno se abre en grande; también con las flechas del teclado. */
-(() => {
+function iniciarCertificados() {
   const visor = document.getElementById("visor");
   const foto = document.getElementById("visor-foto"), titulo = document.getElementById("visor-titulo");
   const datos = document.getElementById("visor-datos"), verificar = document.getElementById("visor-verificar");
@@ -71,4 +71,4 @@
     if (ev.key === "ArrowRight") mostrar(actual + 1);
   });
   visor.addEventListener("close", () => abierto.botones[actual].focus());
-})();
+}

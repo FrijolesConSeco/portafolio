@@ -75,13 +75,6 @@ section:focus { outline: none; }
   .barra-lista a { padding: 10px 12px; font-size: 20px; }
 }
 
-/* ---------- Llegada desde otra página a un apartado (llegada.js) ---------- */
-[data-llegada="proyectos"] { background: #33200f; }
-[data-llegada="herramientas"] { background: #ffdf94; }
-[data-llegada="camino"], [data-llegada="contacto"] { background: #ffb04a; }
-[data-llegada] main { opacity: 0; }
-[data-llegada].llego-ya main { opacity: 1; transition: opacity .2s; }
-
 /* ---------- Portada ---------- */
 .portada {
   min-height: calc(100vh - var(--barra));

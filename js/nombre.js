@@ -111,6 +111,8 @@ function iniciarNombre() {
     armar();
   });
 
-  // Avisa cuando el nombre ya tiene su tamaño final
-  return document.fonts.load('750 100px "Bricolage Grotesque"').finally(armar);
+  // Se arma de inmediato y, si la letra aún no había cargado, se vuelve a medir con ella
+  const letra = '750 100px "Bricolage Grotesque"', lista = document.fonts.check(letra);
+  armar();
+  if (!lista) document.fonts.load(letra).finally(armar);
 }

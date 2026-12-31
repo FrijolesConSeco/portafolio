@@ -1,7 +1,8 @@
 /* VISTA PREVIA: muestra la animación (o captura) del proyecto activo.
    Con todo cerrado ocupa la casilla libre de la matriz y se inclina hacia el
    cursor con inercia. Al abrir un proyecto viaja al hueco de su ficha. */
-const VistaPrevia = (() => {
+let VistaPrevia; // la crea main.js
+function iniciarVistaPrevia() {
   const matriz = document.getElementById("matriz");
   const caja = document.getElementById("vista");
   const lienzo = document.createElement("div"), fondo = document.createElement("div"), marco = document.createElement("div");
@@ -84,4 +85,4 @@ const VistaPrevia = (() => {
       despertar();
     },
   };
-})();
+}

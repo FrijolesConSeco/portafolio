@@ -1,5 +1,5 @@
 /* SOBRE MÍ Y CONTACTO (sobre-mi.html): las palabras llegan desordenadas y forman el texto. */
-(() => {
+function iniciarSobreMi() {
   const { texto, listas } = DATOS.sobreMi, { correo } = DATOS.contacto;
   const crear = (etiqueta, contenido) => {
     const el = document.createElement(etiqueta);
@@ -48,5 +48,4 @@
   });
 
   iniciarEnlaces(true);
-  LLEGADA.terminar(document.fonts.ready);
-})();
+}

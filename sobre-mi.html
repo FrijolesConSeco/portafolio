@@ -9,7 +9,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb04a' d='M4 4h24v24H4z'/%3E%3Cpath fill='%2333200f' d='m13 9 17 4-4 17-17-4z'/%3E%3C/svg%3E">
   <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/llegada.js"></script>
+  <!-- Van aquí y sin "defer" para que la página se arme antes de mostrarse. El orden importa: primero los datos -->
+  <script src="js/datos.js"></script>
+  <script src="js/fisica.js"></script>
+  <script src="js/barra.js"></script>
+  <script src="js/enlaces.js"></script>
+  <script src="js/sobre-mi.js"></script>
 </head>
 <body>
   <nav class="barra tono-oscuro" id="barra" aria-label="Principal">
@@ -44,10 +49,7 @@
     <noscript><p>Esta página necesita JavaScript. También puedes verme en <a href="https://github.com/FrijolesConSeco">GitHub</a>.</p></noscript>
   </main>
 
-  <script defer src="js/datos.js"></script>
-  <script defer src="js/fisica.js"></script>
-  <script defer src="js/barra.js"></script>
-  <script defer src="js/enlaces.js"></script>
-  <script defer src="js/sobre-mi.js"></script>
+  <!-- Arma todo de una vez, antes de la primera imagen -->
+  <script>iniciarSobreMi(); iniciarBarra();</script>
 </body>
 </html>

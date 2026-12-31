@@ -1,6 +1,6 @@
 /* BARRA SUPERIOR: marca el apartado que estás viendo, lleva a cada uno con un
    desplazamiento suave y, en celular, abre y cierra el menú. */
-(() => {
+function iniciarBarra() {
   const barra = document.getElementById("barra"), boton = document.getElementById("barra-boton");
   const abrir = (si) => {
     barra.classList.toggle("abierta", si);
@@ -37,4 +37,10 @@
     }
   }, { rootMargin: "-50% 0px -50% 0px" });
   enlaces.forEach((_, seccion) => vigia.observe(seccion));
-})();
+
+  // Al entrar desde otra página (index.html#camino), la primera imagen ya sale en ese apartado.
+  // Al recargar o volver atrás, el navegador recuerda la posición.
+  const destino = location.hash && document.getElementById(location.hash.slice(1));
+  const [entrada] = performance.getEntriesByType("navigation");
+  if (destino && (!entrada || entrada.type === "navigate")) destino.scrollIntoView({ behavior: "instant" });
+}
